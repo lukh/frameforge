@@ -383,6 +383,8 @@ def set_cut_list_item_numbers(items):
             if not hasattr(o, "CutListItem"):
                 o.addProperty("App::PropertyString", "CutListItem", "Base", "Item number in the weldment cut list")
                 o.setEditorMode("CutListItem", 1)
+                # Output: setting it doesn't mark the part for recompute (it's written during one)
+                o.setPropertyStatus("CutListItem", ["Output", "NoRecompute"])
             if o.CutListItem != str(it["item"]):
                 o.CutListItem = str(it["item"])
 
@@ -395,6 +397,10 @@ def make_weldment_cut_list(profiles_data, links_data, cutlist_name="WeldmentCutL
 
     if spreadsheet is None:
         spreadsheet = doc.addObject("Spreadsheet::Sheet", cutlist_name)
+
+    # Clear the old rows but keep column widths and formats (clearAll() would reset them)
+    for cell in spreadsheet.getUsedCells():
+        spreadsheet.clear(cell, False)
 
     items = weldment_cut_list_items(profiles_data, links_data)
     if set_item_numbers:
@@ -435,6 +441,130 @@ def make_weldment_cut_list(profiles_data, links_data, cutlist_name="WeldmentCutL
     spreadsheet.set(f"C{row}", "Total" if total_known else "Total (parts without a material not included)")
     spreadsheet.set(f"J{row}", f"{total:.2f}")
     return items
+
+
+class WeldmentCutList:
+    """A weldment cut list that rebuilds its spreadsheet on every recompute, like the cut list of a
+    weldment in commercial CAD. Source holds the assemblies, parts or groups to list; Result is the
+    spreadsheet it fills. It depends on Source, so a change to any body listed recomputes it."""
+
+    def __init__(self, obj, sources=None, spreadsheet=None):
+        obj.Proxy = self
+        self.init_properties(obj)
+        obj.Source = sources or []
+        obj.Result = spreadsheet
+
+    def init_properties(self, obj):
+        props = obj.PropertiesList
+        if "Source" not in props:
+            obj.addProperty("App::PropertyLinkList", "Source", "WeldmentCutList",
+                            "Assemblies, parts, groups or profiles to list")
+        if "Result" not in props:
+            obj.addProperty("App::PropertyLink", "Result", "WeldmentCutList", "Spreadsheet that shows the cut list")
+        if "AutoUpdate" not in props:
+            obj.addProperty("App::PropertyBool", "AutoUpdate", "WeldmentCutList",
+                            "Rebuild the cut list on every recompute").AutoUpdate = True
+        if "SetItemNumbers" not in props:
+            obj.addProperty("App::PropertyBool", "SetItemNumbers", "WeldmentCutList",
+                            "Write the item number to each body (CutListItem), for balloons").SetItemNumbers = True
+        if "FullParentPath" not in props:
+            obj.addProperty("App::PropertyBool", "FullParentPath", "WeldmentCutList",
+                            "Use the full parent path when listing").FullParentPath = False
+        if "TotalMass" not in props:
+            obj.addProperty("App::PropertyFloat", "TotalMass", "WeldmentCutList",
+                            "Total mass in kg of the bodies that have a mass")
+            obj.setPropertyStatus("TotalMass", ["ReadOnly", "Output"])
+
+    def onDocumentRestored(self, obj):
+        obj.Proxy = self
+        self.init_properties(obj)
+
+    def execute(self, obj):
+        if not obj.AutoUpdate or obj.Result is None:
+            return
+        profiles_data, links_data = [], []
+        for src in obj.Source:
+            traverse_assembly(profiles_data, links_data, src, full_parent_path=obj.FullParentPath)
+        items = make_weldment_cut_list(
+            profiles_data, links_data, spreadsheet=obj.Result, set_item_numbers=obj.SetItemNumbers
+        )
+        obj.TotalMass = sum(it["mass"] * it["quantity"] for it in items if it["mass"] is not None)
+        # The sheet was written during this recompute: bring it up to date now so the document
+        # doesn't end the recompute with it still touched.
+        obj.Result.recompute()
+        obj.Result.purgeTouched()
+
+    def __getstate__(self):
+        return None
+
+    def __setstate__(self, state):
+        return None
+
+    # FreeCAD < 1.0
+    def dumps(self):
+        return None
+
+    def loads(self, state):
+        return None
+
+
+class ViewProviderWeldmentCutList:
+    def __init__(self, vobj):
+        vobj.Proxy = self
+
+    def attach(self, vobj):
+        self.ViewObject = vobj
+        self.Object = vobj.Object
+
+    def getIcon(self):
+        import os
+
+        from freecad.frameforge.ff_tools import ICONPATH
+
+        return os.path.join(ICONPATH, "bom.svg")
+
+    def claimChildren(self):
+        r = getattr(self.Object, "Result", None)
+        return [r] if r else []
+
+    def doubleClicked(self, vobj):
+        r = vobj.Object.Result
+        if r is not None and r.ViewObject is not None:
+            r.ViewObject.doubleClicked()
+        return True
+
+    def __getstate__(self):
+        return None
+
+    def __setstate__(self, state):
+        return None
+
+    def dumps(self):
+        return None
+
+    def loads(self, state):
+        return None
+
+
+def make_weldment_cut_list_object(sources, name="WeldmentCutList", spreadsheet=None, doc=None):
+    """A live weldment cut list for sources (assemblies, parts, groups or profiles): a document object
+    that rebuilds its spreadsheet on every recompute. Reuses spreadsheet if given."""
+    doc = doc or FreeCAD.ActiveDocument
+    if spreadsheet is None:
+        spreadsheet = doc.addObject("Spreadsheet::Sheet", name + "_Sheet")
+    else:
+        # A cut list already fills this sheet: point it at the new sources instead of adding another
+        for o in doc.Objects:
+            if isinstance(getattr(o, "Proxy", None), WeldmentCutList) and o.Result == spreadsheet:
+                o.Source = list(sources)
+                o.recompute()
+                return o
+    obj = doc.addObject("App::FeaturePython", name)
+    WeldmentCutList(obj, list(sources), spreadsheet)
+    if FreeCAD.GuiUp:
+        ViewProviderWeldmentCutList(obj.ViewObject)
+    obj.recompute()
+    return obj
 
 
 def make_cut_list(sorted_stocks, cutlist_name="CutList", spreadsheet=None):

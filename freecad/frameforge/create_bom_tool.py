@@ -19,7 +19,7 @@ from freecad.frameforge.create_bom import (
     group_profiles,
     make_bom,
     make_cut_list,
-    make_weldment_cut_list,
+    make_weldment_cut_list_object,
     traverse_assembly,
 )
 from freecad.frameforge.ff_tools import ICONPATH, PROFILEIMAGES_PATH, PROFILESPATH, UIPATH, translate
@@ -116,7 +116,6 @@ class CreateBOMTaskPanel:
             else:
                 bom_data = profiles_data
 
-            links_data_all = list(links_data)
             if not self.form.include_links_cb.isChecked():
                 links_data = []
 
@@ -140,11 +139,11 @@ class CreateBOMTaskPanel:
 
                 make_cut_list(sorted_stocks, cutlist_name=bom_name + "_CutList", spreadsheet=cutlist_spreadsheet)
 
-                # Weldment cut list: one row per set of identical bodies, profiles and plates, with mass
-                make_weldment_cut_list(
-                    profiles_data,
-                    links_data_all,
-                    cutlist_name=bom_name + "_WeldmentCutList",
+                # Weldment cut list: one row per set of identical bodies, profiles and plates, with mass.
+                # A document object that rebuilds its sheet on every recompute.
+                make_weldment_cut_list_object(
+                    sel,
+                    name=bom_name + "_WeldmentCutList",
                     spreadsheet=weldment_spreadsheet,
                 )
 
