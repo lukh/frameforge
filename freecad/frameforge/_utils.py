@@ -312,12 +312,26 @@ def length_along_normal(obj):
     dir_vec = (edge.Vertexes[-1].Point.sub(edge.Vertexes[0].Point)).normalize()
     n = dir_vec.normalize()
 
-    vertices = obj.Shape.Vertexes
+    return shape_extent_along(obj.Shape, n)
 
-    projections = [v.Point.dot(n) for v in vertices]
 
-    length = max(projections) - min(projections)
-    return length
+def shape_extent_along(shape, n):
+    """
+    Length of the shape measured along the unit vector n.
+
+    The extreme points of a mitred or coped round tube lie on curved edges,
+    away from any vertex, so measuring the vertices alone gives a length
+    that is too short and changes with the profile's rotation. Turn the
+    shape so that n is the Z axis and take its exact bounding box instead.
+    """
+    to_z = FreeCAD.Placement(FreeCAD.Vector(), FreeCAD.Rotation(n, FreeCAD.Vector(0, 0, 1)))
+    rotated = shape.copy()
+    rotated.transformShape(to_z.toMatrix())
+    try:
+        return rotated.optimalBoundingBox(False, False).ZLength
+    except Exception:
+        projections = [v.Point.dot(n) for v in shape.Vertexes]
+        return max(projections) - min(projections)
 
 
 def get_readable_cutting_angles(ba_y, ba_x, bb_y, bb_x, *trim_cuts):
