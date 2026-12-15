@@ -39,8 +39,13 @@ def place_balloon(balloon, move_balloon=False):
     balloon.OriginY = y2d
 
     if move_balloon:
-        balloon.X = x2d + 20
-        balloon.Y = y2d + 20
+        # Balloon X/Y are in the view's unscaled (model) units, so an offset given in page mm is divided
+        # by the view's scale. getScale() rather than .Scale: a projection-group item reports Scale 1
+        # and draws at its group's scale.
+        offset = App.ParamGet("User parameter:BaseApp/Preferences/Frameforge").GetFloat("Balloon Offset", 10.0)
+        scale = view.getScale() if hasattr(view, "getScale") else view.Scale
+        balloon.X = x2d + offset / scale
+        balloon.Y = y2d + offset / scale
 
     balloon.Text = obj.PID
 
