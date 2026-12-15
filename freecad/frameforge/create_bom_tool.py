@@ -19,6 +19,7 @@ from freecad.frameforge.create_bom import (
     group_profiles,
     make_bom,
     make_cut_list,
+    make_weldment_cut_list_object,
     traverse_assembly,
 )
 from freecad.frameforge.ff_tools import ICONPATH, PROFILEIMAGES_PATH, PROFILESPATH, UIPATH, translate
@@ -57,6 +58,7 @@ class CreateBOMTaskPanel:
 
         bom_spreadsheet = None
         cutlist_spreadsheet = None
+        weldment_spreadsheet = None
 
         if len(sel) >= 2:
             if sel[0].TypeId == "Spreadsheet::Sheet":
@@ -66,6 +68,9 @@ class CreateBOMTaskPanel:
             if sel[1].TypeId == "Spreadsheet::Sheet":
                 # TODO : WarningBox
                 cutlist_spreadsheet = sel[1]
+
+            if len(sel) >= 3 and sel[2].TypeId == "Spreadsheet::Sheet":
+                weldment_spreadsheet = sel[2]
 
             sel = [s for s in sel if s.TypeId != "Spreadsheet::Sheet"]
 
@@ -133,6 +138,14 @@ class CreateBOMTaskPanel:
                     )
 
                 make_cut_list(sorted_stocks, cutlist_name=bom_name + "_CutList", spreadsheet=cutlist_spreadsheet)
+
+                # Weldment cut list: one row per set of identical bodies, profiles and plates, with mass.
+                # A document object that rebuilds its sheet on every recompute.
+                make_weldment_cut_list_object(
+                    sel,
+                    name=bom_name + "_WeldmentCutList",
+                    spreadsheet=weldment_spreadsheet,
+                )
 
             App.ActiveDocument.commitTransaction()
             App.ActiveDocument.recompute()
