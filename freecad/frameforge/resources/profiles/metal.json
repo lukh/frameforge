@@ -295,18 +295,18 @@
             "70x70x7": {
                 "Height": "70",
                 "Width": "70",
-                "Thickness": "8",
-                "Radius1": "9",
-                "Radius2": "4.5",
-                "Weight": "8.4"
-            },
-            "70x70x8": {
-                "Height": "70",
-                "Width": "70",
                 "Thickness": "7",
                 "Radius1": "9",
                 "Radius2": "4.5",
                 "Weight": "7.4"
+            },
+            "70x70x8": {
+                "Height": "70",
+                "Width": "70",
+                "Thickness": "8",
+                "Radius1": "9",
+                "Radius2": "4.5",
+                "Weight": "8.4"
             },
             "70x70x6": {
                 "Height": "70",
@@ -547,7 +547,7 @@
         "unit": "Metric Units",
         "fillet": true,
         "sizes": {
-            "250x150x15": {
+            "200x150x15": {
                 "Height": "200",
                 "Width": "150",
                 "Thickness": "15",
@@ -828,7 +828,7 @@
                 "Weight": "5.7"
             },
             "70x50x6": {
-                "Height": "75",
+                "Height": "70",
                 "Width": "50",
                 "Thickness": "6",
                 "Radius1": "7",
@@ -1502,7 +1502,7 @@
                 "Width": "90",
                 "Weight": "4.24"
             },
-            "92x8": {
+            "90x8": {
                 "Height": "8",
                 "Width": "90",
                 "Weight": "5.65"
@@ -2529,7 +2529,7 @@
             },
             "90x3.0": {
                 "Height": "90",
-                "Width": "80",
+                "Width": "90",
                 "Thickness": "3",
                 "Radius1": "6",
                 "Radius2": "3",
@@ -3404,7 +3404,7 @@
                 "Thickness": "1.5",
                 "Radius1": "2.25",
                 "Radius2": "0.75",
-                "Weight": "2.00"
+                "Weight": "0.83"
             },
             "40x20x1.5": {
                 "Height": "40",
@@ -3412,7 +3412,7 @@
                 "Thickness": "1.5",
                 "Radius1": "3",
                 "Radius2": "1.5",
-                "Weight": "2.25"
+                "Weight": "1.30"
             },
             "40x20x2": {
                 "Height": "40",
@@ -3420,7 +3420,7 @@
                 "Thickness": "2",
                 "Radius1": "3",
                 "Radius2": "1.5",
-                "Weight": "2.55"
+                "Weight": "1.68"
             },
             "50x25x2.5": {
                 "Height": "50",
@@ -5008,7 +5008,7 @@
                 "Flange Thickness": "16",
                 "Radius1": "16",
                 "Radius2": "8",
-                "Weight": "43.2"
+                "Weight": "46.2"
             },
             "350": {
                 "Width": "350",
@@ -5027,192 +5027,192 @@
         "fillet": true,
         "sizes": {
             "100": {
-                "Width": "96",
-                "Height": "100",
+                "Width": "100",
+                "Height": "96",
                 "Thickness": "5",
                 "Flange Thickness": "8",
                 "Radius1": "12",
                 "Weight": "16.7"
             },
             "120": {
-                "Width": "114",
-                "Height": "120",
+                "Width": "120",
+                "Height": "114",
                 "Thickness": "5",
                 "Flange Thickness": "8",
                 "Radius1": "12",
                 "Weight": "19.9"
             },
             "140": {
-                "Width": "133",
-                "Height": "140",
+                "Width": "140",
+                "Height": "133",
                 "Thickness": "5.5",
                 "Flange Thickness": "8.5",
                 "Radius1": "12",
                 "Weight": "24.7"
             },
             "160": {
-                "Width": "152",
-                "Height": "160",
+                "Width": "160",
+                "Height": "152",
                 "Thickness": "6",
                 "Flange Thickness": "9",
                 "Radius1": "15",
                 "Weight": "30.4"
             },
             "180": {
-                "Width": "171",
-                "Height": "180",
+                "Width": "180",
+                "Height": "171",
                 "Thickness": "6",
                 "Flange Thickness": "9.5",
                 "Radius1": "15",
                 "Weight": "35.5"
             },
             "200": {
-                "Width": "190",
-                "Height": "200",
+                "Width": "200",
+                "Height": "190",
                 "Thickness": "6.5",
                 "Flange Thickness": "10",
                 "Radius1": "18",
                 "Weight": "42.3"
             },
             "220": {
-                "Width": "210",
-                "Height": "220",
+                "Width": "220",
+                "Height": "210",
                 "Thickness": "7",
                 "Flange Thickness": "11",
                 "Radius1": "18",
                 "Weight": "50.5"
             },
             "240": {
-                "Width": "230",
-                "Height": "240",
+                "Width": "240",
+                "Height": "230",
                 "Thickness": "7.5",
                 "Flange Thickness": "12",
                 "Radius1": "21",
                 "Weight": "60.3"
             },
             "260": {
-                "Width": "250",
-                "Height": "260",
+                "Width": "260",
+                "Height": "250",
                 "Thickness": "7.5",
                 "Flange Thickness": "12.5",
                 "Radius1": "24",
                 "Weight": "68.2"
             },
             "280": {
-                "Width": "270",
-                "Height": "280",
+                "Width": "280",
+                "Height": "270",
                 "Thickness": "8",
                 "Flange Thickness": "13",
                 "Radius1": "24",
                 "Weight": "76.4"
             },
             "300": {
-                "Width": "290",
-                "Height": "300",
+                "Width": "300",
+                "Height": "290",
                 "Thickness": "8.5",
                 "Flange Thickness": "14",
                 "Radius1": "27",
                 "Weight": "88.3"
             },
             "320": {
-                "Width": "310",
-                "Height": "300",
+                "Width": "300",
+                "Height": "310",
                 "Thickness": "9",
                 "Flange Thickness": "15.5",
                 "Radius1": "27",
                 "Weight": "97.6"
             },
             "340": {
-                "Width": "330",
-                "Height": "300",
+                "Width": "300",
+                "Height": "330",
                 "Thickness": "9.5",
                 "Flange Thickness": "16.5",
                 "Radius1": "27",
                 "Weight": "105"
             },
             "360": {
-                "Width": "350",
-                "Height": "300",
+                "Width": "300",
+                "Height": "350",
                 "Thickness": "10",
                 "Flange Thickness": "17.5",
                 "Radius1": "27",
                 "Weight": "112"
             },
             "400": {
-                "Width": "390",
-                "Height": "300",
+                "Width": "300",
+                "Height": "390",
                 "Thickness": "11",
                 "Flange Thickness": "19",
                 "Radius1": "27",
                 "Weight": "125"
             },
             "450": {
-                "Width": "440",
-                "Height": "300",
+                "Width": "300",
+                "Height": "440",
                 "Thickness": "11.5",
                 "Flange Thickness": "21",
                 "Radius1": "27",
                 "Weight": "140"
             },
             "500": {
-                "Width": "490",
-                "Height": "300",
+                "Width": "300",
+                "Height": "490",
                 "Thickness": "12",
                 "Flange Thickness": "23",
                 "Radius1": "27",
                 "Weight": "155"
             },
             "550": {
-                "Width": "540",
-                "Height": "300",
+                "Width": "300",
+                "Height": "540",
                 "Thickness": "12.5",
                 "Flange Thickness": "24",
                 "Radius1": "27",
                 "Weight": "166"
             },
             "600": {
-                "Width": "590",
-                "Height": "300",
+                "Width": "300",
+                "Height": "590",
                 "Thickness": "13",
                 "Flange Thickness": "25",
                 "Radius1": "27",
                 "Weight": "178"
             },
             "650": {
-                "Width": "640",
-                "Height": "300",
+                "Width": "300",
+                "Height": "640",
                 "Thickness": "13.5",
                 "Flange Thickness": "26",
                 "Radius1": "27",
                 "Weight": "190"
             },
             "700": {
-                "Width": "690",
-                "Height": "300",
+                "Width": "300",
+                "Height": "690",
                 "Thickness": "14.5",
                 "Flange Thickness": "27",
                 "Radius1": "27",
                 "Weight": "204"
             },
             "800": {
-                "Width": "790",
-                "Height": "300",
+                "Width": "300",
+                "Height": "790",
                 "Thickness": "15",
                 "Flange Thickness": "28",
                 "Radius1": "30",
                 "Weight": "224"
             },
             "900": {
-                "Width": "890",
-                "Height": "300",
+                "Width": "300",
+                "Height": "890",
                 "Thickness": "16",
                 "Flange Thickness": "30",
                 "Radius1": "30",
                 "Weight": "252"
             },
             "1000": {
-                "Width": "990",
-                "Height": "300",
+                "Width": "300",
+                "Height": "990",
                 "Thickness": "16.5",
                 "Flange Thickness": "31",
                 "Radius1": "30",
@@ -5314,104 +5314,104 @@
                 "Weight": "117"
             },
             "320": {
-                "Width": "320",
-                "Height": "300",
+                "Width": "300",
+                "Height": "320",
                 "Thickness": "11.5",
                 "Flange Thickness": "20.5",
                 "Radius1": "27",
                 "Weight": "127"
             },
             "340": {
-                "Width": "340",
-                "Height": "300",
+                "Width": "300",
+                "Height": "340",
                 "Thickness": "12",
                 "Flange Thickness": "21.5",
                 "Radius1": "27",
                 "Weight": "134"
             },
             "360": {
-                "Width": "360",
-                "Height": "300",
+                "Width": "300",
+                "Height": "360",
                 "Thickness": "12.5",
                 "Flange Thickness": "22.5",
                 "Radius1": "27",
                 "Weight": "142"
             },
             "400": {
-                "Width": "400",
-                "Height": "300",
+                "Width": "300",
+                "Height": "400",
                 "Thickness": "13.5",
                 "Flange Thickness": "24",
                 "Radius1": "27",
                 "Weight": "155"
             },
             "450": {
-                "Width": "450",
-                "Height": "300",
+                "Width": "300",
+                "Height": "450",
                 "Thickness": "14",
                 "Flange Thickness": "26",
                 "Radius1": "27",
                 "Weight": "171"
             },
             "500": {
-                "Width": "500",
-                "Height": "300",
+                "Width": "300",
+                "Height": "500",
                 "Thickness": "14.5",
                 "Flange Thickness": "28",
                 "Radius1": "27",
                 "Weight": "187"
             },
             "550": {
-                "Width": "550",
-                "Height": "300",
+                "Width": "300",
+                "Height": "550",
                 "Thickness": "15",
                 "Flange Thickness": "29",
                 "Radius1": "27",
                 "Weight": "199"
             },
             "600": {
-                "Width": "600",
-                "Height": "300",
+                "Width": "300",
+                "Height": "600",
                 "Thickness": "15.5",
                 "Flange Thickness": "30",
                 "Radius1": "27",
                 "Weight": "212"
             },
             "650": {
-                "Width": "650",
-                "Height": "300",
+                "Width": "300",
+                "Height": "650",
                 "Thickness": "16",
                 "Flange Thickness": "31",
                 "Radius1": "27",
                 "Weight": "225"
             },
             "700": {
-                "Width": "700",
-                "Height": "300",
+                "Width": "300",
+                "Height": "700",
                 "Thickness": "17",
                 "Flange Thickness": "32",
                 "Radius1": "27",
                 "Weight": "241"
             },
             "800": {
-                "Width": "800",
-                "Height": "300",
+                "Width": "300",
+                "Height": "800",
                 "Thickness": "17.5",
                 "Flange Thickness": "33",
                 "Radius1": "30",
                 "Weight": "262"
             },
             "900": {
-                "Width": "900",
-                "Height": "300",
+                "Width": "300",
+                "Height": "900",
                 "Thickness": "18.5",
                 "Flange Thickness": "35",
                 "Radius1": "30",
                 "Weight": "291"
             },
             "1000": {
-                "Width": "1000",
-                "Height": "300",
+                "Width": "300",
+                "Height": "1000",
                 "Thickness": "19",
                 "Flange Thickness": "36",
                 "Radius1": "30",
@@ -5425,192 +5425,192 @@
         "fillet": true,
         "sizes": {
             "100": {
-                "Width": "120",
-                "Height": "106",
+                "Width": "106",
+                "Height": "120",
                 "Thickness": "12",
                 "Flange Thickness": "20",
                 "Radius1": "12",
                 "Weight": "41.8"
             },
             "120": {
-                "Width": "140",
-                "Height": "126",
+                "Width": "126",
+                "Height": "140",
                 "Thickness": "12.5",
                 "Flange Thickness": "21",
                 "Radius1": "12",
                 "Weight": "52.1"
             },
             "140": {
-                "Width": "160",
-                "Height": "146",
+                "Width": "146",
+                "Height": "160",
                 "Thickness": "13",
                 "Flange Thickness": "22",
                 "Radius1": "12",
                 "Weight": "63.2"
             },
             "160": {
-                "Width": "180",
-                "Height": "166",
+                "Width": "166",
+                "Height": "180",
                 "Thickness": "14",
                 "Flange Thickness": "23",
                 "Radius1": "15",
                 "Weight": "76.2"
             },
             "180": {
-                "Width": "200",
-                "Height": "186",
+                "Width": "186",
+                "Height": "200",
                 "Thickness": "14.5",
                 "Flange Thickness": "24",
                 "Radius1": "15",
                 "Weight": "88.9"
             },
             "200": {
-                "Width": "220",
-                "Height": "206",
+                "Width": "206",
+                "Height": "220",
                 "Thickness": "15",
                 "Flange Thickness": "25",
                 "Radius1": "18",
                 "Weight": "103"
             },
             "220": {
-                "Width": "240",
-                "Height": "226",
+                "Width": "226",
+                "Height": "240",
                 "Thickness": "15.5",
                 "Flange Thickness": "26",
                 "Radius1": "18",
                 "Weight": "117"
             },
             "240": {
-                "Width": "270",
-                "Height": "248",
+                "Width": "248",
+                "Height": "270",
                 "Thickness": "18",
                 "Flange Thickness": "32",
                 "Radius1": "21",
                 "Weight": "157"
             },
             "260": {
-                "Width": "290",
-                "Height": "268",
+                "Width": "268",
+                "Height": "290",
                 "Thickness": "18",
                 "Flange Thickness": "32.5",
                 "Radius1": "24",
                 "Weight": "172"
             },
             "280": {
-                "Width": "310",
-                "Height": "288",
+                "Width": "288",
+                "Height": "310",
                 "Thickness": "18.5",
                 "Flange Thickness": "33",
                 "Radius1": "24",
                 "Weight": "189"
             },
             "300": {
-                "Width": "340",
-                "Height": "310",
+                "Width": "310",
+                "Height": "340",
                 "Thickness": "21",
                 "Flange Thickness": "39",
                 "Radius1": "27",
                 "Weight": "238"
             },
             "320": {
-                "Width": "359",
-                "Height": "309",
+                "Width": "309",
+                "Height": "359",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "245"
             },
             "340": {
-                "Width": "377",
-                "Height": "309",
+                "Width": "309",
+                "Height": "377",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "248"
             },
             "360": {
-                "Width": "395",
-                "Height": "308",
+                "Width": "308",
+                "Height": "395",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "250"
             },
             "400": {
-                "Width": "432",
-                "Height": "307",
+                "Width": "307",
+                "Height": "432",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "256"
             },
             "450": {
-                "Width": "478",
-                "Height": "307",
+                "Width": "307",
+                "Height": "478",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "263"
             },
             "500": {
-                "Width": "524",
-                "Height": "306",
+                "Width": "306",
+                "Height": "524",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "270"
             },
             "550": {
-                "Width": "572",
-                "Height": "306",
+                "Width": "306",
+                "Height": "572",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "278"
             },
             "600": {
-                "Width": "620",
-                "Height": "305",
+                "Width": "305",
+                "Height": "620",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "285"
             },
             "650": {
-                "Width": "668",
-                "Height": "305",
+                "Width": "305",
+                "Height": "668",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "293"
             },
             "700": {
-                "Width": "716",
-                "Height": "304",
+                "Width": "304",
+                "Height": "716",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "27",
                 "Weight": "301"
             },
             "800": {
-                "Width": "814",
-                "Height": "303",
+                "Width": "303",
+                "Height": "814",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "30",
                 "Weight": "317"
             },
             "900": {
-                "Width": "910",
-                "Height": "302",
+                "Width": "302",
+                "Height": "910",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "30",
                 "Weight": "333"
             },
             "1000": {
-                "Width": "1008",
-                "Height": "302",
+                "Width": "302",
+                "Height": "1008",
                 "Thickness": "21",
                 "Flange Thickness": "40",
                 "Radius1": "30",
@@ -5659,7 +5659,7 @@
                 "Height": "160",
                 "Width": "82",
                 "Thickness": "5",
-                "Flange Thickness": "7.7",
+                "Flange Thickness": "7.4",
                 "Radius1": "9",
                 "Weight": "15.8"
             },
@@ -5823,7 +5823,7 @@
                 "Height": "180",
                 "Width": "82",
                 "Thickness": "6.9",
-                "Flange Thickness": "10.5",
+                "Flange Thickness": "10.4",
                 "Radius1": "6.9",
                 "Radius2": "4.1",
                 "Weight": "21.9"
@@ -6191,7 +6191,7 @@
             },
             "83": {
                 "Height": "83",
-                "Weight": "47.70"
+                "Weight": "42.5"
             },
             "90": {
                 "Height": "90",
@@ -6271,11 +6271,11 @@
             },
             "210": {
                 "Height": "210",
-                "Weight": "346.00"
+                "Weight": "271.9"
             },
             "220": {
                 "Height": "220",
-                "Weight": "380.00"
+                "Weight": "298.4"
             }
         }
     },
@@ -6317,7 +6317,7 @@
             "40x49 1'1/2": {
                 "Height": "48.3",
                 "Thickness": "3.25",
-                "Weight": "3.26"
+                "Weight": "3.61"
             },
             "50x60 2'": {
                 "Height": "60.3",
